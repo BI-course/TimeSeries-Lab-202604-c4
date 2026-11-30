@@ -50,6 +50,14 @@ Through this task, I learned how to assess stationarity in financial time-series
 | **Name:**                                                                                          | Dudi Daniela Awino                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I created the nb4b_lab_uncertainty_and_forecast_ORCL.ipynb notebook. I ran the feature ablation study comparing Ridge and Gradient Boosting models, which taught me how to identify redundant predictors. I also implemented quantile regression to forecast a 10-90% uncertainty range; I learned that the model was overconfident (only 72.9% coverage) because assuming normal returns makes the range too narrow on high-volatility days. Finally, I built the multi-horizon forecast (1 to 63 days) and generated the forecast_basic.csv and forecast_intermediate.csv files for the Power BI dashboard. I learned that forecast skill degrades significantly as the horizon extends, and uncertainty ranges must widen accordingly. |
 
+**Member 6**
+
+| **Details**                                                                                        | **Comment** |
+| :------------------------------------------------------------------------------------------------- | :---------- |
+| **Student ID:**                                                                                    | 138772      |
+| **Name:**                                                                                          | Eddie Karira |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I built our Power BI dashboard. I wrote `powerbi_tables.py`, which turns the walk-forward predictions from Notebooks 3 and 4 and the 63-day forecast from Notebook 4b into three tables in `data/`, and used them for a two-page report. The first page shows the last year of Oracle's closing prices with the 63-day forecast, its 10-90% range and a table of the forecast values. The second page compares the one-day forecasts of each method with the actual price and lists the error metrics and Diebold-Mariano result for every method. I also wrote the verdict below, re-ran all the notebooks from a fresh kernel and joined our video clips. I learned that a chart can make a weak model look convincing, because a forecast that copies yesterday's price follows the actual line closely, and that the error table and the width of the range are what tell a client how far to trust it. |
+
 ## Data
 
 | **Key**             | **Value**                                                              |
@@ -184,6 +192,21 @@ Everything in Intermediate, and:
 - Use the notebooks and the `tslab` package as your guide. You may copy and adapt code from them. You must be able to **explain every line** that you submit.
 - Use your own words in the written parts. Describe what **your** results show, not what the notebooks said about the NVDA data.
 - Keep your results reproducible: set the random seed, state the download date of your data, and make sure the notebooks run from top to bottom after a restart of the kernel.
+
+### Power BI Dashboard
+
+| **Key**                         | **Value** |
+| :------------------------------ | :-------- |
+| **Link to the dashboard:**      | https://app.powerbi.com/groups/me/reports/9a98d6b4-5b2b-462d-a65d-cc911a8337a6 |
+| **Tables used (in `data/`):**   | `powerbi_price_and_forecast.csv`, `powerbi_method_comparison.csv`, `powerbi_error_metrics.csv`, built by `powerbi_tables.py` |
+
+### Written Verdict
+
+We tested eight methods on 1,781 trading days that none of them saw during training (8 October 2019 to 6 November 2026), and none of them beat the simplest forecast, which says tomorrow's price will be today's price. The naive forecast had the lowest error of all, a typical daily miss (RMSE) of $4.11. Our best machine learning model, Ridge regression with 47 predictors, came in at $4.13, and so did ARMAX with seven market predictors. The Diebold-Mariano test says these gaps are too small to call either model better or worse than naive (p = 0.26 and p = 0.70). Five methods, including gradient boosting and ARIMA, were significantly worse. No method called the direction of the next day correctly more than 53% of the time, which is close to a coin toss.
+
+We trust this result because every forecast was made walk-forward. Each model was trained only on data from before the day it predicted, then scored on days it had not seen, across 29 folds, and we checked that no predictor used information from the future. The second page of our dashboard shows why a price chart alone would have fooled us: every forecast line sits one day behind the actual price, which is what copying yesterday's close looks like.
+
+For the 63-day forecast, the client should look at the range far more than the single number. The central forecast for 4 February 2027 is $120.14, almost the same as the last close of $119.79, so the model has no real view on where Oracle goes next. At 63 days the model's error was larger than the naive forecast's ($43.72 against $32.49) and its out-of-sample R² was -0.47. The 10% to 90% range runs from $92 to $164, roughly 23% below today's price to 37% above it, and even that is probably too narrow, because in testing the actual price landed inside our range only 72.9% of the time instead of 80%. Our advice is to use the forecast as a guide to how far the price could move and size positions for the full range, and not to base a buy or sell decision on the forecast line.
 
 ### Video Demonstration
 
