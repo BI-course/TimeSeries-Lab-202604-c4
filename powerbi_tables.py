@@ -63,10 +63,11 @@ comparison.set_index("date").round(4).to_csv(config.DATA_DIR / "powerbi_method_c
 # 3. Last year of actual prices followed by the 63-day forecast and its 10-90% range
 history = market["Close"].iloc[-LAST_YEAR:].rename("actual_close").to_frame()
 forecast = pd.read_csv(config.DATA_DIR / "forecast_basic.csv", parse_dates=["date"]).set_index("date")
+# Start the forecast line at the close it was made from, so the two lines meet on the chart
+origin_day = pd.Timestamp(forecast["last_actual_date"].iloc[0])
+origin_close = forecast["last_actual_close"].iloc[0]
 forecast = forecast[["forecast_close", "lower_10", "upper_90"]]
-# Start the forecast line at the last actual close, so the two lines meet on the chart
-last_day = history.index[-1]
-forecast.loc[last_day] = [history.iloc[-1, 0]] * 3
+forecast.loc[origin_day] = [origin_close] * 3
 combined = history.join(forecast, how="outer").sort_index()
 combined.index.name = "date"
 combined.round(4).to_csv(config.DATA_DIR / "powerbi_price_and_forecast.csv")
