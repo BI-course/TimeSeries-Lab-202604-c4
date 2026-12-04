@@ -219,7 +219,7 @@ For all three tiers, submit the link to a short video (not more than 4 minutes) 
 
 | **Key**                | **Value** |
 | :--------------------- | :-------- |
-| **Link to the video:** |           |
+| **Link to the video:** | https://drive.google.com/drive/folders/1553JFHDWrxC4lbG-hTLWMm91apHqR_BQ          |
 
 ---
 
