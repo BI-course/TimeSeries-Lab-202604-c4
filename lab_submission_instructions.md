@@ -197,7 +197,7 @@ Everything in Intermediate, and:
 
 | **Key**                         | **Value** |
 | :------------------------------ | :-------- |
-| **Link to the dashboard:**      | https://github.com/BI-course/TimeSeries-Lab-202604-c4/blob/feature/powerbi-verdict-video/ORCL_Forecast_Dashboard.pbix (the report is not published online; open the file in Power BI Desktop) |
+| **Link to the dashboard:**      | https://app.powerbi.com/view?r=eyJrIjoiOTI1MmVhNzgtYTMxNC00M2IyLTlhOTctM2UxZWEyNzIyYmI1IiwidCI6ImE0NjIyOWM3LTIxZDEtNDE3ZC1hMWNiLTE4NTdhMDdkMjc2NSIsImMiOjh9 |
 | **Power BI file:**              | `ORCL_Forecast_Dashboard.pbix` (in the repository root) |
 | **Tables used (in `data/`):**   | `powerbi_price_and_forecast.csv`, `powerbi_method_comparison.csv`, `powerbi_error_metrics.csv`, built by `powerbi_tables.py` |
 
