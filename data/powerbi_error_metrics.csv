@@ -1,0 +1,10 @@
+method,family,RMSE ($),MAE ($),MAPE (%),Directional accuracy,Out-of-sample R2 (returns),DM statistic vs naive,DM p-value,Verdict,days_scored,first_day,last_day
+Naive (no change),Naive,4.1146,2.0636,1.6467,,0.0,,,Benchmark,1781,2019-10-08,2026-11-06
+Drift,Classical,4.1173,2.0626,1.6458,0.5255,-0.0,0.0305,0.9757,No significant difference,1781,2019-10-08,2026-11-06
+Moving average (20 days),Classical,10.6877,6.2655,4.8592,0.4907,-5.6526,18.4954,0.0,Significantly WORSE than naive,1781,2019-10-08,2026-11-06
+Simple exponential smoothing,Classical,4.1304,2.0705,1.6539,0.5061,-0.0064,2.0242,0.0431,Significantly WORSE than naive,1781,2019-10-08,2026-11-06
+"ARIMA(2,1,0)",Classical,4.1322,2.0774,1.6632,0.4913,-0.0141,2.3611,0.0183,Significantly WORSE than naive,1781,2019-10-08,2026-11-06
+"ARMA(1,0), own past only",Classical,4.1335,2.0752,1.6603,0.4992,-0.0114,2.029,0.0426,Significantly WORSE than naive,1781,2019-10-08,2026-11-06
+"ARMAX(1,0), 7 predictors",Classical,4.1299,2.0743,1.658,0.516,-0.0027,0.3859,0.6996,No significant difference,1781,2019-10-08,2026-11-06
+Ridge,Machine learning,4.1278,2.07,1.6521,0.5003,-0.0044,1.1338,0.257,No significant difference,1781,2019-10-08,2026-11-06
+Gradient boosting,Machine learning,4.1531,2.0851,1.6634,0.5121,-0.0152,2.0887,0.0369,Significantly WORSE than naive,1781,2019-10-08,2026-11-06
